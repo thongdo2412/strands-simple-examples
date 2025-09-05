@@ -36,18 +36,18 @@ This example demonstrates how to implement the Agent-to-Agent (A2A) protocol usi
 
 [View A2A Protocol Example →](./strands-agentic-chatbot-a2a/)
 
-### 3. Strands using Amazon Bedrock AgentCore
+### 3. Strands using Amazon Bedrock AgentCore (`agentcore-example/`)
 
-This example will demonstrate how to build AI agents with Amazon Bedrock AgentCore using the Strands framework, showcasing:
+This example demonstrates how to deploy a Strands agent using AWS Bedrock AgentCore. It implements a simple agent with streaming capabilities that can perform calculations, tell the weather, and provide the current time:
 
-- **Runtime**: Lightweight wrapper to convert functions into API servers
-- **Gateway**: Transform existing APIs into agent tools
-- **Memory**: Persistent storage for conversation history and agent context
-- **Tools**: Built-in clients for code interpretation and browser automation
-- **Identity**: Secure authentication and access management
-- **Observability**: Monitor agents in production environments
+- **Claude Model Integration**: Uses the Claude 3.7 Sonnet model for natural language understanding
+- **Custom Tools**: Implements specialized tools for weather and time queries
+- **Built-in Tools**: Leverages built-in calculator functionality
+- **Streaming Responses**: Configures streaming output for real-time responses
+- **Cloud Deployment**: Full workflow for deploying to AWS Bedrock AgentCore service
+- **Observability**: Built-in monitoring for production environments
 
-*Note: This example is coming soon.*
+[View AgentCore Example →](./agentcore-example/)
 
 ## Getting Started
 
@@ -67,7 +67,7 @@ For detailed usage instructions, refer to the README in each example directory:
 
 - [Streaming CLI Example](./strands-simple-agent/README.md)
 - [Agent-to-Agent (A2A) Protocol Example](./strands-agentic-chatbot-a2a/README.md)
-- [Amazon Bedrock AgentCore Example](https://github.com/awslabs/amazon-bedrock-agentcore-samples) (coming soon)
+- [Amazon Bedrock AgentCore Example](./agentcore-example/README.md)
 
 ## Why Use Strands for AI Agent Development?
 
