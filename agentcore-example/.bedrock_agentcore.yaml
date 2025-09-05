@@ -1,0 +1,30 @@
+default_agent: strands_claude_streaming
+agents:
+  strands_claude_streaming:
+    name: strands_claude_streaming
+    entrypoint: /Users/thongdo/work/strands-simple-examples/agentcore-example/strands_claude_streaming.py
+    platform: linux/arm64
+    container_runtime: none
+    aws:
+      execution_role: arn:aws:iam::564693001158:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-2ce6205d24
+      execution_role_auto_create: false
+      account: '564693001158'
+      region: us-east-1
+      ecr_repository: 564693001158.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-strands_claude_streaming
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: strands_claude_streaming-uQwA6s8MUx
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:564693001158:runtime/strands_claude_streaming-uQwA6s8MUx
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-strands_claude_streaming-builder
+      execution_role: arn:aws:iam::564693001158:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-2ce6205d24
+      source_bucket: bedrock-agentcore-codebuild-sources-564693001158-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null
