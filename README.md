@@ -40,6 +40,7 @@ Each example is contained in its own directory with specific instructions, depen
 - Python 3.11 or higher
 - AWS account with Bedrock access (for Claude models)
 - AWS credentials configured locally
+- [uv](https://github.com/astral-sh/uv) package
 
 ## Usage
 

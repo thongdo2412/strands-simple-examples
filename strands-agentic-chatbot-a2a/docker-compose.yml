@@ -1,0 +1,17 @@
+services:
+  market-research-agent:
+    build:
+      context: ./market_research_a2a
+      dockerfile: Dockerfile
+    container_name: market-research-agent
+    ports:
+      - "9000:9000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - strands-network
+
+networks:
+  strands-network:
+    driver: bridge

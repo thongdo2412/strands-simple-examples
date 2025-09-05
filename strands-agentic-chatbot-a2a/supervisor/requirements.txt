@@ -1,0 +1,5 @@
+boto3
+strands-agents[a2a]
+strands-agents-tools 
+strands-agents-builder
+fastapi

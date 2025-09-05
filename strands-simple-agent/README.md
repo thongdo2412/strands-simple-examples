@@ -1,4 +1,4 @@
-# Strands Agent Simple Examples
+# Strands Agent Simple CLI with Streaming Response
 
 This repository demonstrates how to build simple agents using the [Strands Agents](https://strandsagents.com/latest/documentation/docs/) library with streaming capabilities. It provides a basic CLI chat interface where users can interact with specialized AI agents.
 
