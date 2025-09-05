@@ -1,0 +1,12 @@
+[project]
+name = "strands-simple-agent"
+version = "0.1.0"
+description = "A super simple Strands agents with streaming tool"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.40.21",
+    "strands-agents>=1.6.0",
+    "strands-agents-builder>=0.1.8",
+    "strands-agents-tools>=0.2.5",
+]
