@@ -21,7 +21,6 @@ launch_result = agentcore_runtime.launch()
 
 # check status of the AgentCore runtime
 status_response = agentcore_runtime.status()
-status = status_response.endpoint["status"]
 end_status = ["READY", "CREATE_FAILED", "DELETE_FAILED", "UPDATE_FAILED"]
 while status not in end_status:
     time.sleep(10)

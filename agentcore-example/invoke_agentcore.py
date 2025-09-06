@@ -1,15 +1,37 @@
+import asyncio
 import boto3
 import json
-import asyncio
+from bedrock_agentcore_starter_toolkit import Runtime
+from boto3.session import Session
 
-agent_arn = "arn:aws:bedrock-agentcore:us-east-1:564693001158:runtime/strands_claude_streaming-uQwA6s8MUx"
-agentcore_client = boto3.client("bedrock-agentcore", region_name="us-east-1")
+
+boto_session = Session()
+region = boto_session.region_name
+agentcore_runtime = Runtime()
+agentcore_client = boto3.client("bedrock-agentcore", region_name=region)
+
+
+def get_agent_runtime_arn():
+    # configure local agentcore
+    agentcore_runtime.configure(
+        entrypoint="strands_claude_streaming.py",
+        auto_create_execution_role=True,
+        auto_create_ecr=True,
+        requirements_file="requirements.txt",
+        region=region,
+        agent_name="strands_claude_streaming",
+    )
+    status_response = agentcore_runtime.status()
+
+    return status_response.endpoint["agentRuntimeArn"]
 
 
 async def process_stream():
+    # get agent runtime arn
+    agent_runtime_arn = get_agent_runtime_arn()
     # For streaming responses, we need to handle the EventStream
     response = agentcore_client.invoke_agent_runtime(
-        agentRuntimeArn=agent_arn,
+        agentRuntimeArn=agent_runtime_arn,
         qualifier="DEFAULT",
         payload=json.dumps({"prompt": "What is 2+1"}),
     )
